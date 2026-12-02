@@ -72,6 +72,14 @@ int p2G4_dev_req_wait_c_b(pb_wait_t *wait_s){
   return p2G4_dev_req_wait_s_c_b(&C2G4_dev_st, wait_s);
 }
 
+int p2G4_dev_req_waitv2_c_b(pb_waitv2_t *wait_s, pb_waitv2_done_t *wait_done_s){
+  return p2G4_dev_req_waitv2_s_c_b(&C2G4_dev_st, wait_s, wait_done_s);
+}
+
+int p2G4_dev_req_wake_c(pb_wake_t *wake_s){
+  return p2G4_dev_req_wake_s_c(&C2G4_dev_st, wake_s);
+}
+
 
 /*
  * Set of functions without callbacks:
@@ -150,6 +158,14 @@ int p2G4_dev_req_RSSIv2_nc_b(p2G4_rssiv2_t *RSSI_s, p2G4_rssi_done_t *RSSI_done_
 
 int p2G4_dev_req_wait_nc_b(pb_wait_t *wait_s){
   return p2G4_dev_req_wait_s_nc_b(&C2G4_dev_st_nc, wait_s);
+}
+
+int p2G4_dev_req_waitv2_nc_b(pb_waitv2_t *wait_s, pb_waitv2_done_t *wait_done_s){
+  return p2G4_dev_req_waitv2_s_nc_b(&C2G4_dev_st_nc, wait_s, wait_done_s);
+}
+
+int p2G4_dev_req_wake_nc(pb_wake_t *wake_s){
+  return p2G4_dev_req_wake_s_nc(&C2G4_dev_st_nc, wake_s);
 }
 
 int p2G4_dev_req_cca_nc_b(p2G4_cca_t *cca_s, p2G4_cca_done_t *cca_done_s) {
