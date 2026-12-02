@@ -252,6 +252,25 @@ int p2G4_dev_req_wait_s_nc_b(p2G4_dev_state_nc_t *p2G4_dev_state, pb_wait_t *wai
   return pb_dev_request_wait_block(&p2G4_dev_state->pb_dev_state, wait_s);
 }
 
+/**
+ * Request a v2 wait to the phy and block until receiving the response
+ * If everything goes ok 0 is returned, and wait_done_s->end holds the time
+ * at which the wait ended
+ *
+ * Otherwise, we should disconnect (-1 will be returned)
+ */
+int p2G4_dev_req_waitv2_s_nc_b(p2G4_dev_state_nc_t *p2G4_dev_state, pb_waitv2_t *wait_s, pb_waitv2_done_t *wait_done_s){
+  return pb_dev_request_waitv2_block(&p2G4_dev_state->pb_dev_state, wait_s, wait_done_s);
+}
+
+/**
+ * Ask the phy to end another device wakeable wait now
+ * (the phy does not respond to this request)
+ */
+int p2G4_dev_req_wake_s_nc(p2G4_dev_state_nc_t *p2G4_dev_state, pb_wake_t *wake_s){
+  return pb_dev_request_wake(&p2G4_dev_state->pb_dev_state, wake_s);
+}
+
 static int c2G4_handle_rx_responses_s_nc(p2G4_dev_state_nc_t *c2G4_dev_st, pc_header_t header){
   int ret;
   p2G4_rx_done_t *rx_done_s = c2G4_dev_st->rx_done_s;

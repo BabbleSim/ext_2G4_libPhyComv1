@@ -506,3 +506,41 @@ int p2G4_dev_req_wait_s_c(p2G4_dev_state_s_t *p2G4_dev_state, pb_wait_t *wait_s)
 int p2G4_dev_pick_wait_resp_s_c_b(p2G4_dev_state_s_t *p2G4_dev_state){
   return pb_dev_pick_wait_resp(&p2G4_dev_state->pb_dev_state);
 }
+
+/**
+ * Request a v2 wait to the phy and block until receiving the response
+ * If everything goes ok 0 is returned, and wait_done_s->end holds the time
+ * at which the wait ended
+ *
+ * Otherwise, we should disconnect (-1 will be returned)
+ */
+int p2G4_dev_req_waitv2_s_c_b(p2G4_dev_state_s_t *p2G4_dev_state, pb_waitv2_t *wait_s, pb_waitv2_done_t *wait_done_s){
+  return pb_dev_request_waitv2_block(&p2G4_dev_state->pb_dev_state, wait_s, wait_done_s);
+}
+
+/**
+ * Request a non blocking v2 wait to the phy
+ * Note that eventually the caller needs to pick the wait response
+ * from the phy with p2G4_dev_pick_waitv2_resp_s_c_b()
+ */
+int p2G4_dev_req_waitv2_s_c(p2G4_dev_state_s_t *p2G4_dev_state, pb_waitv2_t *wait_s){
+  return pb_dev_request_waitv2_nonblock(&p2G4_dev_state->pb_dev_state, wait_s);
+}
+
+/**
+ * Block until getting a v2 wait response from the phy
+ * If everything goes ok 0 is returned, and wait_done_s->end holds the time
+ * at which the wait ended
+ * Otherwise, we should disconnect (-1 will be returned)
+ */
+int p2G4_dev_pick_waitv2_resp_s_c_b(p2G4_dev_state_s_t *p2G4_dev_state, pb_waitv2_done_t *wait_done_s){
+  return pb_dev_pick_waitv2_resp(&p2G4_dev_state->pb_dev_state, wait_done_s);
+}
+
+/**
+ * Ask the phy to end another device wakeable wait now
+ * (the phy does not respond to this request)
+ */
+int p2G4_dev_req_wake_s_c(p2G4_dev_state_s_t *p2G4_dev_state, pb_wake_t *wake_s){
+  return pb_dev_request_wake(&p2G4_dev_state->pb_dev_state, wake_s);
+}
